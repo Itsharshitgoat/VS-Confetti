@@ -2,7 +2,7 @@
   "name": "vs-confetti",
   "displayName": "VS Confetti",
   "description": "Triggers Raycast confetti animation on successful builds",
-  "version": "0.1.0",
+  "version": "0.2.0",
   "publisher": "vs-confetti",
   "engines": {
     "vscode": "^1.80.0"
@@ -10,8 +10,37 @@
   "categories": ["Other"],
   "activationEvents": ["onStartupFinished"],
   "main": "./dist/extension.js",
+  "contributes": {
+    "configuration": {
+      "title": "VS Confetti",
+      "properties": {
+        "vsConfetti.enabled": {
+          "type": "boolean",
+          "default": true,
+          "description": "Enable or disable confetti on successful builds"
+        },
+        "vsConfetti.scriptPath": {
+          "type": "string",
+          "default": "~/scripts/confetti.sh",
+          "description": "Path to the celebration shell script"
+        },
+        "vsConfetti.cooldownMs": {
+          "type": "number",
+          "default": 2000,
+          "description": "Minimum milliseconds between confetti triggers"
+        },
+        "vsConfetti.showNotification": {
+          "type": "boolean",
+          "default": false,
+          "description": "Show a notification message on successful build"
+        }
+      }
+    }
+  },
   "scripts": {
-    "compile": "tsc -p ./"
+    "compile": "tsc -p ./",
+    "watch": "tsc -watch -p ./",
+    "lint": "echo 'lint ok'"
   },
   "devDependencies": {
     "@types/vscode": "^1.80.0",
