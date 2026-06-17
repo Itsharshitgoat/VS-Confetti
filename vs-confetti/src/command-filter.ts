@@ -96,6 +96,8 @@ const IGNORED_COMMAND_PATTERNS: ReadonlyArray<string> = [
 
 /**
  * Command prefixes that SHOULD trigger confetti (build/compile/run/test).
+ * Used as a positive allowlist when a command doesn't match ignored lists.
+ * If a command starts with any of these, it's considered a build command.
  */
 const BUILD_COMMAND_PREFIXES: ReadonlyArray<string> = [
     // Compilation
@@ -172,4 +174,48 @@ function extractCommandName(commandLine: string): string {
  */
 function normalizeCommandLine(commandLine: string): string {
     return commandLine.trim().toLowerCase().replace(/\s+/g, ' ');
+}
+
+/**
+ * Determines if a terminal command should trigger confetti.
+ *
+ * Strategy:
+ * 1. If the single-word command is in the IGNORED list → skip
+ * 2. If the command matches an IGNORED multi-word pattern → skip
+ * 3. If the command matches a BUILD prefix → trigger! 🎉
+ * 4. Otherwise → skip (conservative: only celebrate known builds)
+ */
+export function shouldTriggerConfetti(
+    commandLine: string,
+    extraIgnored: ReadonlyArray<string> = [],
+): { allowed: boolean; reason: string } {
+    if (!commandLine || commandLine.trim().length === 0) {
+        return { allowed: false, reason: 'empty command' };
+    }
+
+    const normalized = normalizeCommandLine(commandLine);
+    const commandName = extractCommandName(commandLine);
+
+    // Step 1: Check single-word ignored commands
+    const allIgnored = [...IGNORED_COMMANDS, ...extraIgnored.map(c => c.toLowerCase())];
+    if (allIgnored.includes(commandName)) {
+        return { allowed: false, reason: `ignored command: ${commandName}` };
+    }
+
+    // Step 2: Check multi-word ignored patterns
+    for (const pattern of IGNORED_COMMAND_PATTERNS) {
+        if (normalized.startsWith(pattern.toLowerCase())) {
+            return { allowed: false, reason: `ignored pattern: ${pattern}` };
+        }
+    }
+
+    // Step 3: Check if it matches a build command prefix
+    for (const prefix of BUILD_COMMAND_PREFIXES) {
+        if (normalized.startsWith(prefix.toLowerCase())) {
+            return { allowed: true, reason: `build command: ${prefix}` };
+        }
+    }
+
+    // Step 4: Unknown command → don't trigger (conservative)
+    return { allowed: false, reason: `not a recognized build command: ${commandName}` };
 }
