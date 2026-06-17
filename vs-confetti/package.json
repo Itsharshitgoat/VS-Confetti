@@ -1,8 +1,8 @@
 {
   "name": "vs-confetti",
   "displayName": "VS Confetti",
-  "description": "Triggers Raycast confetti animation on successful builds",
-  "version": "0.2.0",
+  "description": "Triggers Raycast confetti animation on successful builds and terminal commands",
+  "version": "0.3.0",
   "publisher": "vs-confetti",
   "engines": {
     "vscode": "^1.93.0"
@@ -33,6 +33,11 @@
           "type": "boolean",
           "default": false,
           "description": "Show a notification message on successful build"
+        },
+        "vsConfetti.enableTerminalDetection": {
+          "type": "boolean",
+          "default": true,
+          "description": "Also trigger confetti for successful commands in the integrated terminal"
         }
       }
     }
