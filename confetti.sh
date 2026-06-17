@@ -1,0 +1,2 @@
+open raycast://confetti
+exit;
