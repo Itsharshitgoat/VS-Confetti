@@ -23,3 +23,20 @@ function resolveHomePath(filePath: string): string {
     }
     return filePath;
 }
+
+/**
+ * Reads the VS Code configuration and returns a typed, immutable config object.
+ * Always creates a fresh object — never mutates.
+ */
+export function getConfig(): ConfettiConfig {
+    const config = vscode.workspace.getConfiguration(CONFIGURATION_SECTION);
+
+    const rawScriptPath = config.get<string>('scriptPath', DEFAULT_SCRIPT_PATH);
+
+    return Object.freeze({
+        enabled: config.get<boolean>('enabled', true),
+        scriptPath: resolveHomePath(rawScriptPath),
+        cooldownMs: config.get<number>('cooldownMs', DEFAULT_COOLDOWN_MS),
+        showNotification: config.get<boolean>('showNotification', false),
+    });
+}
