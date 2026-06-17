@@ -12,6 +12,7 @@ export interface ConfettiConfig {
     readonly scriptPath: string;
     readonly cooldownMs: number;
     readonly showNotification: boolean;
+    readonly enableTerminalDetection: boolean;
 }
 
 /**
@@ -38,5 +39,6 @@ export function getConfig(): ConfettiConfig {
         scriptPath: resolveHomePath(rawScriptPath),
         cooldownMs: config.get<number>('cooldownMs', DEFAULT_COOLDOWN_MS),
         showNotification: config.get<boolean>('showNotification', false),
+        enableTerminalDetection: config.get<boolean>('enableTerminalDetection', true),
     });
 }
