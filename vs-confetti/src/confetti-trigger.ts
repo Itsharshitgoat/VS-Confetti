@@ -17,6 +17,15 @@ const EXEC_ERROR_MESSAGE = 'VS Confetti: Error executing script';
 export function createConfettiTrigger(outputChannel: vscode.OutputChannel) {
     let lastTriggerTime = 0;
 
+    /**
+     * Checks if the cooldown period has elapsed since last trigger.
+     */
+    function isCooldownActive(cooldownMs: number): boolean {
+        const now = Date.now();
+        const elapsed = now - lastTriggerTime;
+        return elapsed < cooldownMs;
+    }
+
     return Object.freeze({});
 }
 
