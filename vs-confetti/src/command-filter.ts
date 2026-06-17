@@ -155,3 +155,21 @@ const BUILD_COMMAND_PREFIXES: ReadonlyArray<string> = [
     'terraform apply', 'terraform plan',
     'kubectl apply', 'helm install', 'helm upgrade',
 ];
+
+/**
+ * Extracts the command name (first word) from a full command line string.
+ */
+function extractCommandName(commandLine: string): string {
+    const trimmed = commandLine.trim();
+    // Handle commands with leading env vars like `FOO=bar command`
+    const withoutEnvVars = trimmed.replace(/^(\w+=\S+\s+)*/, '');
+    const firstWord = withoutEnvVars.split(/\s+/)[0] ?? '';
+    return firstWord.toLowerCase();
+}
+
+/**
+ * Normalizes a command line for matching: lowercase, trimmed, collapsed whitespace.
+ */
+function normalizeCommandLine(commandLine: string): string {
+    return commandLine.trim().toLowerCase().replace(/\s+/g, ' ');
+}
