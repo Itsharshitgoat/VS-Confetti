@@ -18,21 +18,34 @@ export function createConfettiTrigger(outputChannel: vscode.OutputChannel) {
         return elapsed < cooldownMs;
     }
 
-    /**
-     * Validates that the script exists and is executable.
-     */
     function validateScript(scriptPath: string): { valid: boolean; error?: string } {
         if (!fs.existsSync(scriptPath)) {
             return { valid: false, error: `${SCRIPT_NOT_FOUND_MESSAGE} ${scriptPath}` };
         }
-
         try {
             fs.accessSync(scriptPath, fs.constants.X_OK);
         } catch {
             return { valid: false, error: `${SCRIPT_NOT_EXECUTABLE_MESSAGE} ${scriptPath}` };
         }
-
         return { valid: true };
+    }
+
+    /**
+     * Executes the confetti shell script.
+     */
+    function executeScript(scriptPath: string): void {
+        exec(`bash "${scriptPath}"`, (error, stdout, stderr) => {
+            if (error) {
+                outputChannel.appendLine(`${EXEC_ERROR_MESSAGE}: ${error.message}`);
+                return;
+            }
+            if (stdout) {
+                outputChannel.appendLine(`stdout: ${stdout}`);
+            }
+            if (stderr) {
+                outputChannel.appendLine(`stderr: ${stderr}`);
+            }
+        });
     }
 
     return Object.freeze({});
