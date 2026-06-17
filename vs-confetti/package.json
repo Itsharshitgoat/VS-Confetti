@@ -2,7 +2,7 @@
   "name": "vs-confetti",
   "displayName": "VS Confetti",
   "description": "Triggers Raycast confetti animation on successful builds and terminal commands",
-  "version": "0.3.0",
+  "version": "1.0.0",
   "publisher": "vs-confetti",
   "engines": {
     "vscode": "^1.93.0"
@@ -37,7 +37,13 @@
         "vsConfetti.enableTerminalDetection": {
           "type": "boolean",
           "default": true,
-          "description": "Also trigger confetti for successful commands in the integrated terminal"
+          "description": "Also trigger confetti for successful build/compile/run/test commands in the integrated terminal"
+        },
+        "vsConfetti.ignoredCommands": {
+          "type": "array",
+          "items": { "type": "string" },
+          "default": [],
+          "description": "Additional command names to ignore (e.g. ['my-script', 'deploy']). Built-in filter already excludes cd, ls, mkdir, git, cargo init, npm install, etc."
         }
       }
     }
