@@ -1,0 +1,71 @@
+{
+  "version": "2.0.0",
+  "tasks": [
+    {
+      "label": "Node: Run Tests",
+      "type": "shell",
+      "command": "npm test",
+      "group": "test",
+      "problemMatcher": []
+    },
+    {
+      "label": "Node: Build",
+      "type": "shell",
+      "command": "npm run build",
+      "group": {
+        "kind": "build",
+        "isDefault": true
+      },
+      "problemMatcher": []
+    },
+    {
+      "label": "Python: Run Script",
+      "type": "shell",
+      "command": "python3 ${file}",
+      "problemMatcher": []
+    },
+    {
+      "label": "Java: Compile & Run",
+      "type": "shell",
+      "command": "javac ${file} && java ${fileBasenameNoExtension}",
+      "problemMatcher": []
+    },
+    {
+      "label": "C: Compile & Run",
+      "type": "shell",
+      "command": "gcc -o ${fileBasenameNoExtension} ${file} && ./${fileBasenameNoExtension}",
+      "problemMatcher": []
+    },
+    {
+      "label": "C++: Compile & Run",
+      "type": "shell",
+      "command": "g++ -o ${fileBasenameNoExtension} ${file} && ./${fileBasenameNoExtension}",
+      "problemMatcher": []
+    },
+    {
+      "label": "Rust: Build",
+      "type": "shell",
+      "command": "cargo build",
+      "group": "build",
+      "problemMatcher": []
+    },
+    {
+      "label": "Go: Build & Run",
+      "type": "shell",
+      "command": "go run ${file}",
+      "problemMatcher": []
+    },
+    {
+      "label": "Test: Success (echo)",
+      "type": "shell",
+      "command": "echo 'Hello from VS Confetti test task!'",
+      "problemMatcher": []
+    },
+    {
+      "label": "Test: Failure (exit 1)",
+      "type": "shell",
+      "command": "echo 'This will fail' && exit 1",
+      "problemMatcher": []
+    }
+  ]
+}
