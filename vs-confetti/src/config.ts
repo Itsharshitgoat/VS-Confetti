@@ -13,3 +13,13 @@ export interface ConfettiConfig {
     readonly cooldownMs: number;
     readonly showNotification: boolean;
 }
+
+/**
+ * Resolves ~ to the user's home directory
+ */
+function resolveHomePath(filePath: string): string {
+    if (filePath.startsWith('~/') || filePath === '~') {
+        return path.join(os.homedir(), filePath.slice(1));
+    }
+    return filePath;
+}
