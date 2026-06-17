@@ -93,3 +93,65 @@ const IGNORED_COMMAND_PATTERNS: ReadonlyArray<string> = [
     'docker pull', 'docker push', 'docker stop', 'docker rm',
     'docker exec', 'docker inspect',
 ];
+
+/**
+ * Command prefixes that SHOULD trigger confetti (build/compile/run/test).
+ */
+const BUILD_COMMAND_PREFIXES: ReadonlyArray<string> = [
+    // Compilation
+    'gcc', 'g++', 'clang', 'clang++', 'cc',
+    'javac', 'java',
+    'rustc',
+    'tsc', 'swc', 'esbuild',
+    'go build', 'go run', 'go test',
+    'dotnet build', 'dotnet run', 'dotnet test',
+    'swift build', 'swift run', 'swift test',
+    'zig build',
+
+    // Build tools
+    'make', 'cmake', 'ninja', 'msbuild', 'gradle', 'gradlew',
+    'mvn', 'maven', 'ant',
+    'bazel build', 'bazel test', 'bazel run',
+    'buck build', 'buck test',
+
+    // Rust (cargo build/run/test)
+    'cargo build', 'cargo run', 'cargo test', 'cargo check',
+    'cargo bench', 'cargo clippy',
+
+    // Node/JS build & test
+    'npm run', 'npm test', 'npm start',
+    'npx tsc', 'npx jest', 'npx vitest', 'npx mocha',
+    'npx vite build', 'npx next build',
+    'yarn run', 'yarn test', 'yarn build', 'yarn start',
+    'pnpm run', 'pnpm test', 'pnpm build', 'pnpm start',
+    'bun run', 'bun test', 'bun build',
+    'node', 'deno run', 'deno test', 'deno compile',
+
+    // Python execution & test
+    'python', 'python3', 'py',
+    'pytest', 'unittest', 'nose2',
+    'flask run', 'uvicorn', 'gunicorn',
+
+    // Docker build
+    'docker build', 'docker compose build',
+    'docker compose up', 'docker-compose build',
+    'docker-compose up',
+
+    // Test runners
+    'jest', 'vitest', 'mocha', 'ava', 'tap',
+    'phpunit', 'rspec', 'minitest',
+
+    // Linters & formatters (treat as builds)
+    'eslint', 'prettier', 'black', 'flake8', 'pylint', 'mypy',
+    'rubocop', 'stylelint',
+
+    // Bundlers
+    'webpack', 'vite', 'rollup', 'parcel', 'turbopack', 'rspack',
+
+    // Scripts
+    'bash', 'sh', 'zsh',
+
+    // Other build/deploy
+    'terraform apply', 'terraform plan',
+    'kubectl apply', 'helm install', 'helm upgrade',
+];
