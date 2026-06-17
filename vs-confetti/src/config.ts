@@ -13,6 +13,7 @@ export interface ConfettiConfig {
     readonly cooldownMs: number;
     readonly showNotification: boolean;
     readonly enableTerminalDetection: boolean;
+    readonly ignoredCommands: ReadonlyArray<string>;
 }
 
 /**
@@ -40,5 +41,6 @@ export function getConfig(): ConfettiConfig {
         cooldownMs: config.get<number>('cooldownMs', DEFAULT_COOLDOWN_MS),
         showNotification: config.get<boolean>('showNotification', false),
         enableTerminalDetection: config.get<boolean>('enableTerminalDetection', true),
+        ignoredCommands: Object.freeze(config.get<string[]>('ignoredCommands', [])),
     });
 }
