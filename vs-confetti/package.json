@@ -5,7 +5,7 @@
   "version": "0.2.0",
   "publisher": "vs-confetti",
   "engines": {
-    "vscode": "^1.80.0"
+    "vscode": "^1.93.0"
   },
   "categories": ["Other"],
   "activationEvents": ["onStartupFinished"],
@@ -43,7 +43,7 @@
     "lint": "echo 'lint ok'"
   },
   "devDependencies": {
-    "@types/vscode": "^1.80.0",
+    "@types/vscode": "^1.93.0",
     "@types/node": "^20.0.0",
     "typescript": "^5.0.0"
   }
