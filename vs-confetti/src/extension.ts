@@ -23,8 +23,23 @@ export function activate(context: vscode.ExtensionContext): void {
         }
     });
 
-    context.subscriptions.push(outputChannel, taskListener);
-    outputChannel.appendLine('Listening for task completions...');
+    // Listen for terminal shell command completion (integrated terminal)
+    // Requires VS Code 1.93+ with shell integration enabled
+    const terminalListener = vscode.window.onDidEndTerminalShellExecution((event) => {
+        const exitCode = event.exitCode;
+
+        outputChannel.appendLine(`Terminal command ended with exit code: ${exitCode}`);
+
+        if (exitCode === 0) {
+            const config = getConfig();
+            if (config.enableTerminalDetection) {
+                confettiTrigger.trigger(config, 'terminal command');
+            }
+        }
+    });
+
+    context.subscriptions.push(outputChannel, taskListener, terminalListener);
+    outputChannel.appendLine('Listening for task completions and terminal commands...');
 }
 
 export function deactivate(): void {
